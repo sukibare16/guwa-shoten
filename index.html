@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寓話書店の本棚</title>
+<meta name="description" content="寓話書店が1分で要約した人間関係の本の一覧です。">
+<link rel="icon" href="icon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf8ee;--card:#fff;--ink:#1d1f24;--sub:#5d6270;--navy:#2b3a67;--yel:#f2c14e;--line:#ebe4d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+header img{width:96px;height:96px;border-radius:50%;border:2px solid var(--line);flex:none}
+h1{font:700 30px/1.2 "Noto Serif JP",serif;letter-spacing:.08em;margin:0}
+header p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:700;text-decoration:none;font-size:17px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.ac img{width:100%;height:auto;display:block}
+.ac div{padding:14px 16px 16px}
+.ac h2{color:var(--ink);font-size:18px;margin:0 0 6px}
+.ac p{margin:0 0 12px;font-size:15px;color:var(--sub)}
+.aud{background:var(--yel);color:var(--ink)}
+h2{font-size:16px;color:var(--sub);margin:0 0 10px;font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:16px 0;display:flex;gap:14px;align-items:flex-start}
+li>a.cv{flex:none;width:104px}
+li>a.cv img{width:104px;height:auto;display:block;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+li>div{flex:1}
+.hook{margin:0 0 2px;font-weight:700;font-size:17px}
+.t{margin:0 0 10px;color:var(--sub);font-size:15px}
+.amz{background:var(--navy);color:#fff}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:13px}
+a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.jpg" alt="本を読むウサギ"><div><h1>寓話書店</h1><p>人間関係の本を<br>動画で1分で要約した本棚</p></div></header>
+<section class="ac"><a href="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=guwashoten-22"><img src="img/audible.jpg" alt="ソファで本をひらくウサギ" width="600" height="400"></a><div>
+<h2>Audibleで、本を耳で聴く</h2>
+<p>Amazon の、本を朗読で聴けるサービス。通勤や家事をしながら1冊が読めます。プレミアムプランは数十万以上の作品が聴き放題。初めての人は30日間無料で、いつでも退会できます。</p>
+<a class="btn aud" id="aud" href="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag=guwashoten-22">Audible を30日間無料で試す</a></div></section>
+<h2>紹介した本</h2>
+<ul id="list"></ul>
+<footer>Amazonのアソシエイトとして、寓話書店は適格販売により収入を得ています。</footer>
+</main>
+<script>
+// 本棚に並べる本（新しい順に上へ足す）。asin は Amazon の商品番号（紙の本は ISBN-10）。
+window.TAG = "guwashoten-22";
+window.BOOKS = [
+  { title: "人を動かす 改訂新装版", author: "D・カーネギー", asin: "4422100939", hook: "正しいことを言ったのに、なぜか空気が冷える。", cover: "covers/4422100939.jpg", added: "2026-12-21" },
+  { title: "いつも機嫌がいい人の小さな習慣", author: "有川真由美", asin: "4620326089", hook: "我慢してるのに、なぜか人間関係がうまくいかない。", cover: "covers/4620326089.jpg", added: "2026-12-19" }
+];
+
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  document.getElementById("list").innerHTML = (window.BOOKS || []).map(b =>
+    { const u = `https://www.amazon.co.jp/dp/${esc(b.asin)}?tag=${esc(window.TAG)}`; return `<li><a class="cv" href="${u}"><img src="${esc(b.cover)}" alt="『${esc(b.title)}』の表紙" width="104"></a><div><p class="hook">${esc(b.hook)}</p><p class="t">『${esc(b.title)}』${esc(b.author)}</p><a class="btn amz" href="${u}">Amazonで見る</a></div></li>`; }
+  ).join("");
+}
+</script>
+</body>
+</html>
