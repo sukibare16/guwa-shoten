@@ -107,7 +107,8 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
 .sheet .sec{margin:20px 0 8px;font-size:14px;font-weight:800;display:flex;align-items:baseline;gap:8px}.sheet .sec em{font-style:normal;font-size:11.5px;color:var(--sub);font-weight:500}
 .vols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.vols a{position:relative;display:block}.vols img{width:100%;aspect-ratio:140/198;object-fit:cover;border-radius:3px;display:block}.vols span{position:absolute;right:2px;bottom:2px;font-size:10px;font-weight:800;background:rgba(20,17,43,.85);color:#fff;border-radius:3px;padding:0 4px}
 @media(max-width:420px){.vols{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.watch a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}.watch b{font-size:15px}.watch small{font-size:11px;color:var(--sub);line-height:1.3}
+.sheet .note{margin:8px 0 0;font-size:10.5px;color:var(--sub)}.pr{font-style:normal;font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.watch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.watch a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid var(--line)}.watch b{font-size:15px}.watch small{font-size:11px;color:var(--sub);line-height:1.3}
 @media(max-width:420px){.watch{grid-template-columns:minmax(0,1fr)}.watch a{min-height:50px;flex-direction:row;align-items:center;justify-content:space-between}}
 .sheet .x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);font-size:18px}
 
@@ -148,7 +149,7 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
 <body>
 
 <div class="top">
-  <div class="brand"><img src="icon.jpg" alt=""><b>月見書店</b><span>1分の読書時間</span></div>
+  <div class="brand"><img src="icon.jpg" alt=""><b>月見書店</b><span>1分の読書時間<i class="pr">PR</i></span></div>
   <nav class="pills" aria-label="ジャンル">
     <button class="on" data-go="new">すべて</button>
     <button data-go="manga">漫画・アニメ</button>
@@ -175,7 +176,7 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
   </div>
 </section>
 
-<footer>Amazonのアソシエイトとして、月見書店は適格販売により収入を得ています。</footer>
+<footer>本ページはプロモーション（アフィリエイト広告）を含みます。Amazonのアソシエイトとして、月見書店は適格販売により収入を得ています。<br>運営：月見書店（Instagram・YouTube @tsukimishoten）</footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <div class="bg" data-close></div>
@@ -196,7 +197,7 @@ const AUD="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=747107605
 const BOOKS=[
  {title:"チ。―地球の運動について―",author:"魚豊（全8巻）",asin:"4098607786",hook:"本気になれない大人に、これは絶対刺さる。",g:"manga",
   vols:["4098607786","4098608014","4098608782","409861071X","4098611465","4098612062","4098612607","4098613174"],
-  anime:"アニメ全25話",watch:[["prime","Prime Video","Amazon で見る","https://www.amazon.co.jp/gp/video/detail/amzn1.dv.gti.326c0e59-52e5-4e4d-93c1-2f4ad5df3b29?tag="+"guwashoten-22"],["unext","U-NEXT","見放題・31日間無料トライアル","https://video.unext.jp/title/SID0166163"],["abema","ABEMA","プレミアムで全25話","https://abema.tv/video/title/568-32"],["dmm","DMM TV","月額550円・アニメ見放題","https://tv.dmm.com/vod/detail/?season=cpj4jmzecxmp9xj632t12506j"],["danime","dアニメストア","月額660円・全25話","https://animestore.docomo.ne.jp/animestore/ci_pc?workId=27589"],["hulu","Hulu","全25話を配信","https://www.hulu.jp/orb-on-the-movements-of-the-earth"]]},
+  anime:"アニメ全25話",watch:[["prime","Prime Video","Amazon で見る","https://www.amazon.co.jp/gp/video/detail/amzn1.dv.gti.326c0e59-52e5-4e4d-93c1-2f4ad5df3b29?tag="+"guwashoten-22"],["danime","dアニメストア","月額660円（税込）・全25話","https://animestore.docomo.ne.jp/animestore/ci_pc?workId=27589"],["unext","U-NEXT","見放題・31日間無料トライアル","https://video.unext.jp/title/SID0166163"],["dmm","DMM TV","月額550円（税込）・アニメ見放題","https://tv.dmm.com/vod/detail/?season=cpj4jmzecxmp9xj632t12506j"]],watchAt:"2026年12月"},
  {title:"我慢して生きるほど人生は長くない",author:"鈴木裕介",asin:"4776211777",hook:"我慢するほど、限界に気づけなくなる。",rank:4},
  {title:"「繊細さん」の本",author:"武田友紀",asin:"4864106266",hook:"合わせるほど、合わない人が集まる。",rank:3},
  {title:"人を動かす 改訂新装版",author:"D・カーネギー",asin:"4422100939",hook:"正しいことを言ったのに、なぜか空気が冷える。",rank:2},
@@ -266,7 +267,7 @@ document.addEventListener("click",e=>{
   const p=o||e.target.closest(".post");
   if(p){if(o)p.dataset.asin=o.dataset.open;const b=BOOKS.find(x=>x.asin===p.dataset.asin);
     sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.g?"none":"";sAmz.textContent=b.vols?"1巻をAmazonで見る":"Amazonで見る";
-    sMore.innerHTML=(b.vols?`<p class="sec">全${b.vols.length}巻 <em>Amazon で見る</em></p><div class="vols">${b.vols.map((a,i)=>`<a href="https://www.amazon.co.jp/dp/${a}?tag=${TAG}"><img src="covers/vols/${a}.jpg" alt="${i+1}巻" loading="lazy"><span>${i+1}</span></a>`).join("")}</div>`:"")+(b.watch?`<p class="sec">${esc(b.anime||"アニメ")}を見る <em>見たいサービスを選ぶ</em></p><div class="watch">${b.watch.map(w=>`<a href="${w[3]}" data-w="${w[0]}" data-a="${b.asin}" target="_blank" rel="noopener"><b>${esc(w[1])}</b><small>${esc(w[2])}</small></a>`).join("")}</div>`:"");sheet.classList.add("open");hit("detail",b.asin);return;}
+    sMore.innerHTML=(b.vols?`<p class="sec">全${b.vols.length}巻 <em>Amazon で見る</em></p><div class="vols">${b.vols.map((a,i)=>`<a href="https://www.amazon.co.jp/dp/${a}?tag=${TAG}"><img src="covers/vols/${a}.jpg" alt="${i+1}巻" loading="lazy"><span>${i+1}</span></a>`).join("")}</div>`:"")+(b.watch?`<p class="sec">${esc(b.anime||"アニメ")}を見る <em>見たいサービスを選ぶ</em></p><div class="watch">${b.watch.map(w=>`<a href="${w[3]}" data-w="${w[0]}" data-a="${b.asin}" target="_blank" rel="noopener"><b>${esc(w[1])}</b><small>${esc(w[2])}</small></a>`).join("")}</div><p class="note">本ページの情報は${esc(b.watchAt||"")}時点のものです。最新の配信状況は各サービスのサイトでご確認ください。</p>`:"");sheet.classList.add("open");hit("detail",b.asin);return;}
   if(e.target.closest("[data-close]"))sheet.classList.remove("open");
   const g=e.target.closest(".pills button");
   if(g){document.querySelectorAll(".pills button").forEach(x=>x.classList.toggle("on",x===g));
