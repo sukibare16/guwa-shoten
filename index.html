@@ -145,6 +145,7 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
   <div class="brand"><img src="icon.jpg" alt=""><b>月見書店</b><span>1分の読書時間</span></div>
   <nav class="pills" aria-label="ジャンル">
     <button class="on" data-go="new">すべて</button>
+    <button data-go="manga">漫画・アニメ</button>
     <button data-go="rank">人気</button>
     <button data-go="aud">Audible</button>
   </nav>
@@ -155,6 +156,7 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
   <div class="dots" id="dots"></div>
 </section>
 
+<section class="row" id="manga"><h2>漫画・アニメ <em>動画で紹介した作品</em></h2><div class="shelf" data-row="manga"></div></section>
 <section class="row" id="new"><h2>新着 <em>1分の動画で紹介した人間関係の本</em></h2><div class="shelf" data-row="all"></div></section>
 <section class="row rank" id="rank"><h2>人気の本 <em>Instagram の再生順</em></h2><div class="shelf" data-row="rank"></div></section>
 
@@ -181,9 +183,10 @@ footer{margin:40px var(--pad) 0;padding:16px 0 40px;border-top:1px solid var(--l
 <script>
 const TAG="guwashoten-22";
 const AUD="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=7471076051&tag="+TAG;
-// 本を足すとき：新しい順に一番上へ1行。rank＝よく見られている順（Instagram の再生。無ければ書かない）。段は「新着」と「人気」だけ（本が増えたら分ける）。
+// 本を足すとき：新しい順に一番上へ1行。漫画・アニメは g:"manga"（「漫画・アニメ」の段に入り、新着・人気の段には入らない。Audible のボタンは出さない）。rank＝よく見られている順（Instagram の再生。無ければ書かない）。段は「新着」と「人気」だけ（本が増えたら分ける）。
 // 表紙は covers/<asin>.jpg（幅300）、動く絵は v/<asin>.mp4 と v/<asin>.jpg（scripts/shelf_clip.py で作る）。
 const BOOKS=[
+ {title:"チ。―地球の運動について― 1",author:"魚豊",asin:"4098607786",hook:"本気になれない大人に、これは絶対刺さる。",g:"manga"},
  {title:"我慢して生きるほど人生は長くない",author:"鈴木裕介",asin:"4776211777",hook:"我慢するほど、限界に気づけなくなる。",rank:4},
  {title:"「繊細さん」の本",author:"武田友紀",asin:"4864106266",hook:"合わせるほど、合わない人が集まる。",rank:3},
  {title:"人を動かす 改訂新装版",author:"D・カーネギー",asin:"4422100939",hook:"正しいことを言ったのに、なぜか空気が冷える。",rank:2},
@@ -202,15 +205,15 @@ track.innerHTML=H.map((b,i)=>`
  <article class="slide">
   <a class="frame" href="${amz(b)}" aria-label="『${esc(b.title)}』を Amazon で見る">
    <video muted playsinline preload="${i?'none':'auto'}" poster="v/${b.asin}.jpg"><source src="v/${b.asin}.mp4" type="video/mp4"></video>
-   <div class="copy"><span class="badge">${i?'1分で要約':'新着'}</span><p class="hook">${esc(b.hook)}</p></div>
+   <div class="copy"><span class="badge">${i?(b.g?'漫画・アニメ':'1分で要約'):'新着'}</span><p class="hook">${esc(b.hook)}</p></div>
    <img class="cv" src="${cov(b)}" alt="">
   </a>
   <div class="meta">
-   <span class="badge">${i?'1分で要約':'新着'}</span>
+   <span class="badge">${i?(b.g?'漫画・アニメ':'1分で要約'):'新着'}</span>
    <span class="hook2">${esc(b.hook)}</span>
    <img class="cv2" src="${cov(b)}" alt="">
    <p class="ttl">『${esc(b.title)}』<small>${esc(b.author)}</small></p>
-   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a><a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a></div>
+   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a>${b.g?"":`<a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a>`}</div>
   </div>
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
@@ -232,7 +235,7 @@ setCur(0);
 
 // 段
 document.querySelectorAll(".shelf").forEach(el=>{
-  const r=el.dataset.row, list=r==="all"?BOOKS:r==="rank"?BOOKS.filter(b=>b.rank).sort((a,b)=>a.rank-b.rank):BOOKS.filter(b=>b.g===r);
+  const r=el.dataset.row, list=r==="all"?BOOKS.filter(b=>!b.g):r==="rank"?BOOKS.filter(b=>b.rank).sort((a,b)=>a.rank-b.rank):BOOKS.filter(b=>b.g===r);
   el.innerHTML=list.map(b=>`<button class="post" data-asin="${b.asin}" aria-label="『${esc(b.title)}』">${r==="rank"?`<span class="no" aria-hidden="true">${b.rank}</span>`:""}<span class="pc"><img src="${cov(b)}" alt="『${esc(b.title)}』の表紙" loading="lazy"></span>${b.rank===1&&r!=="rank"?'<span class="tag">人気</span>':''}<p>${esc(b.hook)}</p></button>`).join("");
 });
 
@@ -251,7 +254,7 @@ const sheet=document.getElementById("sheet");
 document.addEventListener("click",e=>{
   const p=e.target.closest(".post");
   if(p){const b=BOOKS.find(x=>x.asin===p.dataset.asin);
-    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sheet.classList.add("open");hit("detail",b.asin);return;}
+    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.g?"none":"";sheet.classList.add("open");hit("detail",b.asin);return;}
   if(e.target.closest("[data-close]"))sheet.classList.remove("open");
   const g=e.target.closest(".pills button");
   if(g){document.querySelectorAll(".pills button").forEach(x=>x.classList.toggle("on",x===g));
