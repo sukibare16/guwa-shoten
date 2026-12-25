@@ -194,14 +194,15 @@ const AUD="https://www.amazon.co.jp/b/ref=adbl_JP_as_0068?ie=UTF8&node=747107605
 // 本を足すとき：新しい順に一番上へ1行。漫画・アニメは g:"manga"（「漫画・アニメ」の段に入り、新着・人気の段には入らない。Audible のボタンは出さない）。
 // 漫画は vols（全巻の ASIN。表紙は covers/vols/<asin>.jpg＝出版社の公式の書影）と watch（アニメの配信先：[記録の名, 表示名, 一言, URL]。配信先は各サービスの公式ページで確かめてから書く。紹介の報酬の仕組みがあるサービスだけ載せる＝Netflix・Lemino・FOD は載せない。ASP に登録したら URL を ASP のリンクに差し替える）を足すと、詳細に「全巻」と「アニメを見る」が出る。rank＝よく見られている順（Instagram の再生。無ければ書かない）。段は「新着」と「人気」だけ（本が増えたら分ける）。
 // 表紙は covers/<asin>.jpg（幅300）、動く絵は v/<asin>.mp4 と v/<asin>.jpg（scripts/shelf_clip.py で作る）。
+// aud＝Audible の聴き放題で聴ける本の Audible 版 ASIN（聴き放題でなければ ""）。aud のある本にだけ「Audibleで聴く」を出す。書くのは ~/Desktop/HQ/projects/book/scripts/audible_check.py（shelf_deploy.sh が出すたびに全部調べ直す）。
 const BOOKS=[
  {title:"チ。―地球の運動について―",author:"魚豊（全8巻）",asin:"4098607786",hook:"本気になれない大人に、これは絶対刺さる。",g:"manga",
   vols:["4098607786","4098608014","4098608782","409861071X","4098611465","4098612062","4098612607","4098613174"],
   anime:"アニメ全25話",watch:[["prime","Prime Video","Amazon で見る","https://www.amazon.co.jp/gp/video/detail/amzn1.dv.gti.326c0e59-52e5-4e4d-93c1-2f4ad5df3b29?tag="+"guwashoten-22"],["danime","dアニメストア","月額660円（税込）・全25話","https://animestore.docomo.ne.jp/animestore/ci_pc?workId=27589"],["unext","U-NEXT","見放題・31日間無料トライアル","https://video.unext.jp/title/SID0166163"],["dmm","DMM TV","月額550円（税込）・アニメ見放題","https://tv.dmm.com/vod/detail/?season=cpj4jmzecxmp9xj632t12506j"]],watchAt:"2026年12月"},
- {title:"我慢して生きるほど人生は長くない",author:"鈴木裕介",asin:"4776211777",hook:"我慢するほど、限界に気づけなくなる。",rank:4},
- {title:"「繊細さん」の本",author:"武田友紀",asin:"4864106266",hook:"合わせるほど、合わない人が集まる。",rank:3},
- {title:"人を動かす 改訂新装版",author:"D・カーネギー",asin:"4422100939",hook:"正しいことを言ったのに、なぜか空気が冷える。",rank:2},
- {title:"いつも機嫌がいい人の小さな習慣",author:"有川真由美",asin:"4620326089",hook:"我慢してるのに、なぜか人間関係がうまくいかない。",rank:1}
+ {title:"我慢して生きるほど人生は長くない",author:"鈴木裕介",asin:"4776211777",aud:"B09P188KZM",hook:"我慢するほど、限界に気づけなくなる。",rank:4},
+ {title:"「繊細さん」の本",author:"武田友紀",asin:"4864106266",aud:"B09P1995X9",hook:"合わせるほど、合わない人が集まる。",rank:3},
+ {title:"人を動かす 改訂新装版",author:"D・カーネギー",asin:"4422100939",aud:"B0FF8PLDNP",hook:"正しいことを言ったのに、なぜか空気が冷える。",rank:2},
+ {title:"いつも機嫌がいい人の小さな習慣",author:"有川真由美",asin:"4620326089",aud:"B0963412RR",hook:"我慢してるのに、なぜか人間関係がうまくいかない。",rank:1}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const amz=b=>`https://www.amazon.co.jp/dp/${b.asin}?tag=${TAG}`;
@@ -224,7 +225,7 @@ track.innerHTML=H.map((b,i)=>`
    <span class="hook2">${esc(b.hook)}</span>
    <img class="cv2" src="${cov(b)}" alt="">
    <p class="ttl">『${esc(b.title)}』<small>${esc(b.author)}</small></p>
-   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a>${b.g?(b.vols||b.watch?`<button class="btn y" data-open="${b.asin}">全巻・アニメ</button>`:""):`<a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a>`}</div>
+   <div class="acts"><a class="btn w" href="${amz(b)}">${icoPlay}Amazonで見る</a>${b.g?(b.vols||b.watch?`<button class="btn y" data-open="${b.asin}">全巻・アニメ</button>`:""):(b.aud?`<a class="btn y" href="${AUD}" data-a="${b.asin}">${icoEar}Audibleで聴く</a>`:"")}</div>
   </div>
  </article>`).join("");
 dots.innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("");
@@ -266,7 +267,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");
   const p=o||e.target.closest(".post");
   if(p){if(o)p.dataset.asin=o.dataset.open;const b=BOOKS.find(x=>x.asin===p.dataset.asin);
-    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.g?"none":"";sAmz.textContent=b.vols?"1巻をAmazonで見る":"Amazonで見る";
+    sCv.src=cov(b);sH.textContent=b.hook;sT.textContent=`『${b.title}』`;sA.textContent=b.author;sAmz.href=amz(b);sAud.href=AUD;sAud.dataset.a=b.asin;sAud.style.display=b.g||!b.aud?"none":"";sAmz.textContent=b.vols?"1巻をAmazonで見る":"Amazonで見る";
     sMore.innerHTML=(b.vols?`<p class="sec">全${b.vols.length}巻 <em>Amazon で見る</em></p><div class="vols">${b.vols.map((a,i)=>`<a href="https://www.amazon.co.jp/dp/${a}?tag=${TAG}"><img src="covers/vols/${a}.jpg" alt="${i+1}巻" loading="lazy"><span>${i+1}</span></a>`).join("")}</div>`:"")+(b.watch?`<p class="sec">${esc(b.anime||"アニメ")}を見る <em>見たいサービスを選ぶ</em></p><div class="watch">${b.watch.map(w=>`<a href="${w[3]}" data-w="${w[0]}" data-a="${b.asin}" target="_blank" rel="noopener"><b>${esc(w[1])}</b><small>${esc(w[2])}</small></a>`).join("")}</div><p class="note">本ページの情報は${esc(b.watchAt||"")}時点のものです。最新の配信状況は各サービスのサイトでご確認ください。</p>`:"");sheet.classList.add("open");hit("detail",b.asin);return;}
   if(e.target.closest("[data-close]"))sheet.classList.remove("open");
   const g=e.target.closest(".pills button");
